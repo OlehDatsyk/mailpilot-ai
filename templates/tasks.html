@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Tasks - MailPilot AI{% endblock %}
+{% block page_title %}Follow-up Tasks{% endblock %}
+{% block content %}
+<section class="panel">
+  <div class="panel-header"><h2>New Task</h2></div>
+  <div class="task-form">
+    <input type="text" id="task-title" placeholder="Task title">
+    <input type="text" id="task-due" placeholder="Due date (optional)">
+    <select id="task-priority">
+      <option value="low">Low</option>
+      <option value="medium" selected>Medium</option>
+      <option value="high">High</option>
+      <option value="critical">Critical</option>
+    </select>
+    <button id="add-task-btn" class="btn btn-primary">+ Add Task</button>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <h2>All Tasks</h2>
+    <select id="task-status-filter">
+      <option value="">All</option>
+      <option value="open">Open</option>
+      <option value="in_progress">In Progress</option>
+      <option value="done">Done</option>
+      <option value="cancelled">Cancelled</option>
+    </select>
+  </div>
+  <div id="task-list" class="task-list"></div>
+</section>
+{% endblock %}
+{% block extra_scripts %}
+<script src="/static/js/tasks.js"></script>
+{% endblock %}

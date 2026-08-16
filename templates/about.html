@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}About - MailPilot AI{% endblock %}
+{% block page_title %}About MailPilot AI{% endblock %}
+{% block content %}
+<section class="panel">
+  <h2>What is MailPilot AI?</h2>
+  <p>MailPilot AI is an autonomous email management agent. Unlike a simple AI email writer, it plans
+  multi-step workflows, calls tools, maintains state, classifies and prioritizes email, and drafts
+  replies - always with a human in the loop before anything is sent.</p>
+</section>
+
+<section class="panel">
+  <h2>Available Tools</h2>
+  <div id="tools-list" class="loading">Loading...</div>
+</section>
+
+<section class="panel">
+  <h2>Architecture</h2>
+  <p class="muted">See <code>ARCHITECTURE.md</code> in the repository for the full technical breakdown of the
+  provider abstraction layer, fallback system, agent loop, and database design.</p>
+</section>
+{% endblock %}
+{% block extra_scripts %}
+<script src="/static/js/about.js"></script>
+{% endblock %}

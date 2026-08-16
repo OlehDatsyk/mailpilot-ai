@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Activity - MailPilot AI{% endblock %}
+{% block page_title %}Activity Log{% endblock %}
+{% block content %}
+<section class="panel">
+  <h2>Agent Executions</h2>
+  <div id="executions-list" class="loading">Loading...</div>
+</section>
+
+<section class="panel">
+  <h2>AI Usage</h2>
+  <div id="usage-list" class="loading">Loading...</div>
+</section>
+{% endblock %}
+{% block extra_scripts %}
+<script src="/static/js/activity.js"></script>
+{% endblock %}

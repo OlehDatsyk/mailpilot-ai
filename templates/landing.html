@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MailPilot AI - Your Autonomous Email Agent</title>
+<link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+<div class="landing">
+  <header class="landing-nav">
+    <div class="brand">
+      <span class="brand-mark">MP</span>
+      <strong>MailPilot AI</strong>
+    </div>
+    <nav>
+      <a href="/about">About</a>
+      <a href="/dashboard" class="btn btn-primary">Open App -></a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-badge">Multi-Provider AI Agent · OpenAI · Claude · Gemini</div>
+    <h1>An AI agent that actually manages your inbox.</h1>
+    <p class="hero-sub">
+      MailPilot AI classifies, prioritizes, summarizes, and drafts replies to your email -
+      autonomously planning and executing multi-step workflows, not just generating text.
+      Built with a real provider fallback chain, tool calling, structured output, and
+      human-in-the-loop safety.
+    </p>
+    <div class="hero-actions">
+      <a href="/dashboard" class="btn btn-primary btn-lg">Launch Dashboard</a>
+      <a href="/inbox" class="btn btn-secondary btn-lg">View Demo Inbox</a>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feature-card">
+      <div class="feature-ico">🧠</div>
+      <h3>Real Agentic Workflow</h3>
+      <p>Understands your request, plans steps, selects tools, executes them, and reviews its own output before returning results.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-ico">🔀</div>
+      <h3>Multi-Provider + Fallback</h3>
+      <p>Routes tasks across OpenAI, Anthropic Claude, and Google Gemini, automatically failing over if a provider is unavailable.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-ico">🛠️</div>
+      <h3>Tool-Using Agent</h3>
+      <p>Calls real tools - search, classify, summarize, draft, follow-up creation - instead of pretending to take action.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-ico">🔒</div>
+      <h3>Human-in-the-Loop</h3>
+      <p>Every reply is a draft until you approve it. Nothing is sent, deleted, or moved without explicit confirmation.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-ico">📊</div>
+      <h3>Structured Output</h3>
+      <p>Every AI response is validated against a strict schema - classification, analysis, and drafts are always machine-readable.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-ico">📬</div>
+      <h3>Gmail-Ready Architecture</h3>
+      <p>Works instantly with local demo data, and is architected to connect a real Gmail account via OAuth2 when you're ready.</p>
+    </div>
+  </section>
+
+  <section class="workflow">
+    <h2>The Agent Workflow</h2>
+    <div class="workflow-steps">
+      <div class="wf-step">Understand</div><div class="wf-arrow">-></div>
+      <div class="wf-step">Plan</div><div class="wf-arrow">-></div>
+      <div class="wf-step">Classify</div><div class="wf-arrow">-></div>
+      <div class="wf-step">Analyze</div><div class="wf-arrow">-></div>
+      <div class="wf-step">Select Tools</div><div class="wf-arrow">-></div>
+      <div class="wf-step">Execute</div><div class="wf-arrow">-></div>
+      <div class="wf-step">Generate</div><div class="wf-arrow">-></div>
+      <div class="wf-step">Review</div><div class="wf-arrow">-></div>
+      <div class="wf-step">Return Result</div>
+    </div>
+  </section>
+
+  <footer class="landing-footer">
+    <p>MailPilot AI - an AI engineering portfolio project by Oleh Datsyk. Built with FastAPI, SQLAlchemy, and vanilla JS. (Was made by Oleh Datsyk)</p>
+  </footer>
+</div>
+</body>
+</html>

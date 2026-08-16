@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}AI Reply - MailPilot AI{% endblock %}
+{% block page_title %}AI Reply Workspace{% endblock %}
+{% block content %}
+<div class="detail-actions">
+  <a href="/email/{{ email_id }}" class="btn btn-ghost"><- Back to Email</a>
+</div>
+
+<div class="reply-workspace">
+  <section class="panel">
+    <h2>Original Email</h2>
+    <div id="original-email" class="loading">Loading...</div>
+  </section>
+
+  <section class="panel">
+    <h2>AI Draft</h2>
+    <div class="reply-controls">
+      <label>Tone
+        <select id="tone-select">
+          <option value="professional">Professional</option>
+          <option value="friendly">Friendly</option>
+          <option value="formal">Formal</option>
+          <option value="casual">Casual</option>
+          <option value="concise">Concise</option>
+          <option value="detailed">Detailed</option>
+          <option value="apologetic">Apologetic</option>
+          <option value="persuasive">Persuasive</option>
+        </select>
+      </label>
+      <label>Length
+        <select id="length-select">
+          <option value="short">Short</option>
+          <option value="medium" selected>Medium</option>
+          <option value="long">Long</option>
+        </select>
+      </label>
+    </div>
+    <textarea id="custom-instructions" rows="2" placeholder="Optional instructions, e.g. 'confirm I can attend Friday'"></textarea>
+    <button id="generate-btn" class="btn btn-primary">✨ Generate Draft</button>
+
+    <div id="draft-box" class="hidden">
+      <input type="text" id="draft-subject" placeholder="Subject">
+      <textarea id="draft-body" rows="10" placeholder="Draft body..."></textarea>
+      <div class="confidence-line">Confidence: <span id="draft-confidence">-</span> · Provider: <span id="draft-provider">-</span></div>
+
+      <div class="reply-action-row">
+        <button class="btn btn-secondary" data-action="regenerate">↻ Regenerate</button>
+        <button class="btn btn-secondary" data-action="improve">✓ Improve</button>
+        <button class="btn btn-secondary" data-action="shorten">✂ Shorten</button>
+        <button class="btn btn-secondary" data-action="expand">＋ Expand</button>
+        <button class="btn btn-secondary" data-action="more_professional">🎩 More Professional</button>
+        <button class="btn btn-secondary" data-action="friendlier">🙂 Friendlier</button>
+      </div>
+
+      <div class="reply-action-row">
+        <button id="review-btn" class="btn btn-secondary">🔍 Review</button>
+        <button id="copy-btn" class="btn btn-secondary">📋 Copy</button>
+        <button id="save-btn" class="btn btn-secondary">💾 Save Draft</button>
+        <button id="send-btn" class="btn btn-danger">📤 Send...</button>
+      </div>
+
+      <div id="review-result" class="hidden"></div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+{% block extra_scripts %}
+<script>const EMAIL_ID = "{{ email_id }}";</script>
+<script src="/static/js/reply.js"></script>
+{% endblock %}

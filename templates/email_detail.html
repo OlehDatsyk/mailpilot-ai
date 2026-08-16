@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Email - MailPilot AI{% endblock %}
+{% block page_title %}Email Detail{% endblock %}
+{% block content %}
+<div class="detail-actions">
+  <a href="/inbox" class="btn btn-ghost"><- Back to Inbox</a>
+  <button class="btn btn-secondary" id="classify-btn">🏷 Classify</button>
+  <button class="btn btn-secondary" id="analyze-btn">🧾 Analyze</button>
+  <a class="btn btn-primary" id="reply-link" href="/reply/{{ email_id }}">✎ Draft Reply</a>
+</div>
+
+<section class="panel" id="email-panel">
+  <div class="loading">Loading email...</div>
+</section>
+
+<section class="panel">
+  <h2>AI Analysis</h2>
+  <div id="analysis-panel" class="muted">No analysis yet. Click "Analyze" above.</div>
+</section>
+{% endblock %}
+{% block extra_scripts %}
+<script>const EMAIL_ID = "{{ email_id }}";</script>
+<script src="/static/js/email_detail.js"></script>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Inbox - MailPilot AI{% endblock %}
+{% block page_title %}Inbox{% endblock %}
+{% block content %}
+<section class="toolbar">
+  <input type="text" id="search-input" placeholder="Search subject or body...">
+  <select id="filter-view">
+    <option value="all">All</option>
+    <option value="important">Important</option>
+    <option value="urgent">Urgent</option>
+    <option value="needs-reply">Needs Reply</option>
+    <option value="followup">Follow-up</option>
+    <option value="archived">Archived</option>
+  </select>
+  <select id="filter-category">
+    <option value="">All Categories</option>
+    <option>work</option><option>personal</option><option>finance</option><option>shopping</option>
+    <option>travel</option><option>education</option><option>social</option><option>notifications</option>
+    <option>marketing</option><option>support</option><option>important</option><option>other</option>
+  </select>
+  <button id="refresh-btn" class="btn btn-secondary">↻ Refresh</button>
+</section>
+
+<section class="email-list" id="email-list">
+  <div class="loading">Loading emails...</div>
+</section>
+{% endblock %}
+{% block extra_scripts %}
+<script src="/static/js/inbox.js"></script>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Drafts - MailPilot AI{% endblock %}
+{% block page_title %}Draft Replies{% endblock %}
+{% block content %}
+<section class="panel">
+  <div class="panel-header">
+    <h2>All Drafts</h2>
+    <select id="draft-status-filter">
+      <option value="">All</option>
+      <option value="draft">Draft</option>
+      <option value="approved">Approved</option>
+      <option value="sent">Sent</option>
+      <option value="discarded">Discarded</option>
+    </select>
+  </div>
+  <div id="draft-list" class="draft-list"></div>
+</section>
+{% endblock %}
+{% block extra_scripts %}
+<script src="/static/js/drafts.js"></script>
+{% endblock %}

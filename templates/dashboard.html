@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - MailPilot AI{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+<section class="stat-grid" id="stat-grid">
+  <div class="stat-card"><span class="stat-label">Total Emails</span><span class="stat-value" id="stat-total">-</span></div>
+  <div class="stat-card"><span class="stat-label">Unread</span><span class="stat-value" id="stat-unread">-</span></div>
+  <div class="stat-card"><span class="stat-label">Important</span><span class="stat-value" id="stat-important">-</span></div>
+  <div class="stat-card"><span class="stat-label">Urgent</span><span class="stat-value" id="stat-urgent">-</span></div>
+  <div class="stat-card"><span class="stat-label">Requires Reply</span><span class="stat-value" id="stat-reply">-</span></div>
+  <div class="stat-card"><span class="stat-label">Follow-ups</span><span class="stat-value" id="stat-followups">-</span></div>
+  <div class="stat-card"><span class="stat-label">AI Processed</span><span class="stat-value" id="stat-processed">-</span></div>
+  <div class="stat-card"><span class="stat-label">Provider Used</span><span class="stat-value" id="stat-provider">-</span></div>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <h2>Run the Agent</h2>
+    <p class="muted">Give MailPilot AI a natural-language request. It will plan, classify, analyze, draft replies, and create follow-ups automatically.</p>
+  </div>
+  <div class="agent-run-box">
+    <textarea id="agent-request" rows="2" placeholder="e.g. Help me deal with the emails I received today">Help me deal with the emails I received today</textarea>
+    <button id="run-agent-btn" class="btn btn-primary">▶ Run Agent</button>
+  </div>
+  <div id="agent-progress" class="agent-progress hidden"></div>
+  <div id="agent-result" class="agent-result hidden"></div>
+</section>
+
+<section class="panel">
+  <div class="panel-header"><h2>Recent Emails</h2><a href="/inbox" class="link">View inbox -></a></div>
+  <div id="recent-emails" class="email-list"></div>
+</section>
+{% endblock %}
+{% block extra_scripts %}
+<script src="/static/js/dashboard.js"></script>
+{% endblock %}
