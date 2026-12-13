@@ -1,5 +1,9 @@
 # MailPilot AI
 
+> **Live demo:** [mailpilot-ai-xsk4.onrender.com](https://mailpilot-ai-xsk4.onrender.com) · **Repository:** [OlehDatsyk/mailpilot-ai](https://github.com/OlehDatsyk/mailpilot-ai)
+>
+> Hosted on Render's free plan, so the first visit after a quiet spell can take up to a minute while the service wakes up.
+
 **An autonomous AI email agent - not just an email writer.**
 
 MailPilot AI plans, classifies, prioritizes, analyzes, and drafts replies to email using a real multi-step agent workflow backed by three interchangeable AI providers (OpenAI, Anthropic Claude, and Google Gemini) with automatic fallback. It ships with a local demo inbox so it runs immediately with zero credentials, and is architected so a real Gmail account can be connected later via OAuth2.
