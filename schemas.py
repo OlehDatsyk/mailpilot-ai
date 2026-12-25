@@ -149,6 +149,17 @@ class DraftCreateRequest(BaseModel):
     length: ReplyLength = "medium"
 
 
+class EmailUpdateRequest(BaseModel):
+    """Flags a client may change on an email. Only the fields sent are applied.
+
+    Pydantic parses JSON booleans (and "true"/"false", 1/0); anything else is
+    a 422, where bool() used to turn every non-empty string into True.
+    """
+    is_read: bool = False
+    is_archived: bool = False
+    is_answered: bool = False
+
+
 class DraftUpdateRequest(BaseModel):
     subject: Optional[str] = None
     body: Optional[str] = None
