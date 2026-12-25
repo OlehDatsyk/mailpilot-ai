@@ -42,6 +42,7 @@ from schemas import (
     ClassifyRequest,
     DraftCreateRequest,
     DraftUpdateRequest,
+    EmailUpdateRequest,
     ExportRequest,
     ImproveReplyRequest,
     ReplyRequest,
@@ -208,13 +209,12 @@ def get_email(email_id: str, db: Session = Depends(get_db)):
 
 
 @app.patch("/api/emails/{email_id}")
-def update_email(email_id: str, payload: dict, db: Session = Depends(get_db)):
+def update_email(email_id: str, payload: EmailUpdateRequest, db: Session = Depends(get_db)):
     email = db.get(models.Email, email_id)
     if not email:
         raise HTTPException(404, "Email not found")
-    for field_name in ("is_read", "is_archived", "is_answered"):
-        if field_name in payload:
-            setattr(email, field_name, bool(payload[field_name]))
+    for field_name, value in payload.model_dump(exclude_unset=True).items():
+        setattr(email, field_name, value)
     db.commit()
     return email.to_dict()
 

@@ -43,6 +43,32 @@ def test_emails_list_endpoint(client):
     assert isinstance(data["emails"], list)
 
 
+def _first_email_id(client):
+    return client.get("/api/emails").json()["emails"][0]["id"]
+
+
+def test_update_email_string_false_does_not_set_flag(client):
+    email_id = _first_email_id(client)
+    client.patch(f"/api/emails/{email_id}", json={"is_read": True})
+    response = client.patch(f"/api/emails/{email_id}", json={"is_read": "false"})
+    assert response.status_code == 200
+    assert response.json()["is_read"] is False
+
+
+def test_update_email_rejects_non_boolean_flag(client):
+    email_id = _first_email_id(client)
+    response = client.patch(f"/api/emails/{email_id}", json={"is_archived": "maybe"})
+    assert response.status_code == 422
+
+
+def test_update_email_only_changes_fields_sent(client):
+    email_id = _first_email_id(client)
+    client.patch(f"/api/emails/{email_id}", json={"is_read": True, "is_answered": True})
+    response = client.patch(f"/api/emails/{email_id}", json={"is_archived": True})
+    data = response.json()
+    assert (data["is_read"], data["is_answered"], data["is_archived"]) == (True, True, True)
+
+
 def test_dashboard_stats_endpoint(client):
     response = client.get("/api/dashboard/stats")
     assert response.status_code == 200
