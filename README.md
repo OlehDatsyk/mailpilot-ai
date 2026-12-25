@@ -207,6 +207,8 @@ pytest tests/ -v
 
 Tests cover provider fallback logic, structured JSON extraction, tool behavior, agent execution (with and without AI keys configured), and core API endpoints.
 
+The 23 tests use fakes for the AI and email providers and need no network access, so they run offline with no API keys or Gmail credentials. GitHub Actions runs them on every push to `main` and every pull request.
+
 ## GitHub
 
 ```bash
