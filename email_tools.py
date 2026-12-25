@@ -26,6 +26,11 @@ from provider_router import get_router
 from schemas import EmailAnalysisResult, EmailClassification, ExtractedActions, ReplyDraft
 
 
+def _utc_now() -> datetime.datetime:
+    """Naive UTC "now", as the deprecated datetime.utcnow() returned."""
+    return datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
+
+
 # ---------------------------------------------------------------------------
 # search_emails
 # ---------------------------------------------------------------------------
@@ -247,7 +252,7 @@ def search_contacts(db: Session, query: str = "") -> dict[str, Any]:
 # get_current_date
 # ---------------------------------------------------------------------------
 def get_current_date() -> dict[str, Any]:
-    now = datetime.datetime.utcnow()
+    now = _utc_now()
     return {"iso_date": now.date().isoformat(), "iso_datetime": now.isoformat(), "weekday": now.strftime("%A")}
 
 
@@ -349,7 +354,7 @@ def export_report(db: Session, fmt: str = "markdown", email_ids: Optional[list[s
 
     os.makedirs("data/exports", exist_ok=True)
     ext = {"markdown": "md", "html": "html", "txt": "txt", "json": "json"}.get(fmt, "md")
-    filename = f"data/exports/mailpilot_report_{datetime.datetime.utcnow().strftime('%Y%m%d_%H%M%S')}.{ext}"
+    filename = f"data/exports/mailpilot_report_{_utc_now().strftime('%Y%m%d_%H%M%S')}.{ext}"
     with open(filename, "w", encoding="utf-8") as fh:
         fh.write(content)
 

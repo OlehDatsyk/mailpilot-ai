@@ -29,7 +29,9 @@ def _uuid() -> str:
 
 
 def _now() -> datetime.datetime:
-    return datetime.datetime.utcnow()
+    # Naive UTC, as datetime.utcnow() returned (deprecated in Python 3.12),
+    # so stored values and their JSON form are unchanged.
+    return datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
 
 
 class Email(Base):

@@ -14,7 +14,7 @@ from typing import Any
 
 from email_provider import EmailProvider
 
-_NOW = datetime.datetime.utcnow()
+_NOW = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)  # naive UTC, as utcnow() gave
 
 
 def _hours_ago(hours: int) -> datetime.datetime:
