@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import logging
 import time
+from contextlib import asynccontextmanager
 from typing import Optional
 
 from fastapi import Depends, FastAPI, HTTPException, Request
@@ -63,7 +64,14 @@ logging.basicConfig(
 )
 logger = logging.getLogger("mailpilot.app")
 
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    on_startup()
+    yield
+
+
 app = FastAPI(
+    lifespan=lifespan,
     title="MailPilot AI",
     description="An AI-powered email agent that classifies, analyzes, summarizes, and drafts replies to email.",
     version=settings.app_version,
@@ -101,7 +109,6 @@ async def unhandled_exception_handler(request: Request, exc: Exception):
 # ---------------------------------------------------------------------------
 # Startup: create tables + seed demo data
 # ---------------------------------------------------------------------------
-@app.on_event("startup")
 def on_startup() -> None:
     init_db()
     if settings.email_provider == "local":
